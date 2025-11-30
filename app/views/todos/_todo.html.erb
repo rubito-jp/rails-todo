@@ -1,12 +1,27 @@
-<div id="<%= dom_id todo %>">
-  <div>
-    <strong>Title:</strong>
-    <%= todo.title %>
+<%# app/views/todos/_todo.html.erb %>
+<div id="<%= dom_id todo %>" class="space-y-2">
+  <div class="flex items-start justify-between">
+    <h3 class="text-xl font-bold text-gray-900">
+      <%= todo.title %>
+    </h3>
+    <% if todo.completed? %>
+      <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+        ✓ Completed
+      </span>
+    <% else %>
+      <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+        Pending
+      </span>
+    <% end %>
   </div>
-
-  <div>
-    <strong>Completed:</strong>
-    <%= todo.completed %>
-  </div>
-
+  
+  <% if todo.description.present? %>
+    <p class="text-gray-700 leading-relaxed">
+      <%= simple_format(todo.description) %>
+    </p>
+  <% end %>
+  
+  <p class="text-sm text-gray-500 pt-2">
+    Created: <%= todo.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+  </p>
 </div>
