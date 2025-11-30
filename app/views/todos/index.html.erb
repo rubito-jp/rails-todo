@@ -1,0 +1,33 @@
+<%# Container to center content and limit width %>
+<div class="max-w-4xl mx-auto px-4 py-8">
+
+  <%# Flash notice %>
+  <% if notice.present? %>
+    <div class="mb-6 p-4 bg-green-100 text-green-800 rounded shadow-sm whitespace-pre-line">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <%# Page header %>
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-4xl font-extrabold text-blue-600">Todos</h1>
+    <%= link_to "New Todo", new_todo_path, class: "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" %>
+  </div>
+
+  <%# Todo list as responsive grid %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <% @todos.each do |todo| %>
+      <div class="bg-white border rounded-lg shadow hover:shadow-lg transition p-5 flex flex-col justify-between">
+        <div>
+          <%= render todo %>
+        </div>
+
+        <div class="mt-4 flex gap-4">
+          <%= link_to "Show", todo, class: "text-blue-500 hover:underline" %>
+          <%= link_to "Edit", edit_todo_path(todo), class: "text-yellow-500 hover:underline" %>
+          <%= link_to "Destroy", todo, method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-500 hover:underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
